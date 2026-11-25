@@ -109,6 +109,18 @@
       "pricing_source": "https://celesto.ai/docs/ci"
     },
     {
+      "provider": "aws",
+      "name": "AWS CodeBuild",
+      "label": "aws-codebuild-general1-medium",
+      "runs_on": "codebuild-runnersbench-x64-{run_id}-{run_attempt}",
+      "arch": "x64",
+      "price_per_minute": 0.01,
+      "billing": {"increment_seconds": 60},
+      "enabled": true,
+      "notes": "general1.medium on-demand EC2 compute, us-east-1 price. Ubuntu 24.04 (aws/codebuild/standard:8.0). Billed from build submission to termination.",
+      "pricing_source": "https://aws.amazon.com/codebuild/pricing/"
+    },
+    {
       "provider": "jog",
       "name": "Jog",
       "label": "jog-4vcpu",
@@ -192,6 +204,18 @@
       "billing": {"increment_seconds": 60},
       "enabled": true,
       "pricing_source": "https://www.warpbuild.com/pricing"
+    },
+    {
+      "provider": "aws",
+      "name": "AWS CodeBuild",
+      "label": "aws-codebuild-arm1-medium",
+      "runs_on": "codebuild-runnersbench-arm64-{run_id}-{run_attempt}",
+      "arch": "arm64",
+      "price_per_minute": 0.007,
+      "billing": {"increment_seconds": 60},
+      "enabled": true,
+      "notes": "arm1.medium on-demand EC2 compute, us-east-1 price. Custom Ubuntu 24.04 image. Billed from build submission to termination.",
+      "pricing_source": "https://aws.amazon.com/codebuild/pricing/"
     },
     {
       "provider": "buildkite",

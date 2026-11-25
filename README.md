@@ -88,6 +88,9 @@ Install its GitHub App on this repo's account, then add an entry to
 
 - `label` is the `runs-on` value; `arch` is `x64` or `arm64`. Add
   `"os": "macos"` for Apple Silicon.
+- `runs_on` overrides `label` as the `runs-on` value for providers that need
+  the run in it; setup fills in `{run_id}` and `{run_attempt}`. Results are
+  still stored by `label`.
 - `billing.increment_seconds` is `1` for per-second billing or `60` for
   per-minute rounded up. `minimum_seconds` and `grace_seconds` cover rules
   like Namespace's.
@@ -107,6 +110,40 @@ object are run by the `bench-buildkite` job through the Buildkite API
    pull requests.
 3. Save an API token with `read_builds`, `write_builds` and `read_artifacts`
    as the `BUILDKITE_API_TOKEN` Actions secret.
+
+</details>
+
+<details>
+<summary><strong>AWS CodeBuild setup</strong></summary>
+
+[CodeBuild-hosted runners](https://docs.aws.amazon.com/codebuild/latest/userguide/action-runner.html)
+are ordinary GitHub Actions jobs, run by the `bench` job. `runs_on` names the
+CodeBuild project, and CodeBuild starts one build per queued job.
+
+1. Install the AWS Connector for GitHub app on this repo's account and connect
+   it to CodeBuild in us-east-1. AWS requires an owner of the GitHub
+   organization to create the connection.
+2. Create two runner projects for this repo, on on-demand EC2 compute, with
+   names matching `runs_on`:
+
+   | Project | Environment type | Compute type | Image |
+   |---|---|---|---|
+   | `runnersbench-x64` | `LINUX_CONTAINER` | `BUILD_GENERAL1_MEDIUM` (general1.medium, 4 vCPU) | `aws/codebuild/standard:8.0` (Ubuntu 24.04) |
+   | `runnersbench-arm64` | `ARM_CONTAINER` | `BUILD_GENERAL1_MEDIUM` (arm1.medium, 4 vCPU / 8 GiB) | custom Ubuntu 24.04 |
+
+   AWS has no Ubuntu image for arm64, and `run.py` needs `apt-get`, so that
+   project needs an arm64 image built from `public.ecr.aws/ubuntu/ubuntu:24.04`
+   with `build-essential`, `ca-certificates`, `curl`, `git`, `libicu74`, `sudo`,
+   `tar`, `unzip`, `xz-utils` and `zstd`.
+3. Give each project a webhook on this repo only, with the single filter
+   `EVENT` = `WORKFLOW_JOB_QUEUED`, and a service role with no more than
+   CodeBuild needs: jobs run code from this repo.
+4. Raise the account's *Concurrently running builds* quotas for Linux/Medium
+   and ARM/Medium to at least 3. The default can be 1, which would make the
+   repetitions wait for each other and inflate queue times.
+
+The 4 vCPU x64 size has 7 GB of memory in AWS's price list (its user guide says
+8 GiB), less than the 16 GB of GitHub's runner.
 
 </details>
 
