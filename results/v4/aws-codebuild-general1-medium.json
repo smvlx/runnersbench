@@ -1,0 +1,770 @@
+[
+  {
+    "schema_version": 1,
+    "benchmark_version": 4,
+    "spec": {
+      "arch": "x64",
+      "rep": 1,
+      "provider": "aws",
+      "name": "AWS CodeBuild",
+      "label": "aws-codebuild-general1-medium",
+      "price_per_minute": 0.01,
+      "billing": {
+        "increment_seconds": 60
+      },
+      "enabled": true,
+      "pricing_source": "https://aws.amazon.com/codebuild/pricing/"
+    },
+    "github": {
+      "repository": "runnersbench-controller/runnersbench-aws",
+      "run_id": "47771231994",
+      "run_attempt": "1",
+      "sha": "b0e51f852741eba13fa85dc463b110834fe00ea7"
+    },
+    "started_at": "2026-12-07T07:23:36.661051+00:00",
+    "finished_at": "2026-12-07T07:27:56.306672+00:00",
+    "system": {
+      "cpu": {
+        "model": "Intel(R) Xeon(R) Platinum 8488C",
+        "vendor": "GenuineIntel",
+        "arch": "x86_64",
+        "logical_cpus": 4,
+        "available_cpus": 4,
+        "threads_per_core": "2",
+        "sockets": "1",
+        "max_mhz": null,
+        "l3_cache": "105 MiB (1 instance)",
+        "hypervisor": "KVM",
+        "flags": {
+          "avx2": true,
+          "avx512f": true,
+          "sha_ni": true,
+          "aes": true,
+          "vaes": true,
+          "asimd": false,
+          "sve": false,
+          "sve2": false,
+          "sha2": false
+        },
+        "cgroup_cpu_max": null,
+        "lscpu": {
+          "Architecture": "x86_64",
+          "CPU op-mode(s)": "32-bit, 64-bit",
+          "Address sizes": "46 bits physical, 48 bits virtual",
+          "Byte Order": "Little Endian",
+          "CPU(s)": "4",
+          "On-line CPU(s) list": "0-3",
+          "Vendor ID": "GenuineIntel",
+          "Model name": "Intel(R) Xeon(R) Platinum 8488C",
+          "CPU family": "6",
+          "Model": "143",
+          "Thread(s) per core": "2",
+          "Core(s) per socket": "2",
+          "Socket(s)": "1",
+          "Stepping": "8",
+          "BogoMIPS": "4800.00",
+          "Flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves ida arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid md_clear flush_l1d arch_capabilities",
+          "Hypervisor vendor": "KVM",
+          "Virtualization type": "full",
+          "L1d cache": "96 KiB (2 instances)",
+          "L1i cache": "64 KiB (2 instances)",
+          "L2 cache": "4 MiB (2 instances)",
+          "L3 cache": "105 MiB (1 instance)",
+          "NUMA node(s)": "1",
+          "NUMA node0 CPU(s)": "0-3",
+          "Vulnerability Gather data sampling": "Not affected",
+          "Vulnerability Itlb multihit": "Not affected",
+          "Vulnerability L1tf": "Not affected",
+          "Vulnerability Mds": "Not affected",
+          "Vulnerability Meltdown": "Not affected",
+          "Vulnerability Mmio stale data": "Not affected",
+          "Vulnerability Retbleed": "Not affected",
+          "Vulnerability Spec store bypass": "Mitigation; Speculative Store Bypass disabled via prctl and seccomp",
+          "Vulnerability Spectre v1": "Mitigation; usercopy/swapgs barriers and __user pointer sanitization",
+          "Vulnerability Spectre v2": "Mitigation; Enhanced / Automatic IBRS, IBPB conditional, RSB filling, PBRSB-eIBRS SW sequence",
+          "Vulnerability Srbds": "Not affected",
+          "Vulnerability Tsx async abort": "Not affected"
+        }
+      },
+      "memory": {
+        "total_bytes": 8180301824,
+        "cgroup_max": null
+      },
+      "disk": {
+        "workdir": "/codebuild/output/src2117661539/src/actions-runner/_work/_temp",
+        "total_bytes": 340363554816,
+        "free_bytes": 171062935552,
+        "mount": "/dev/nvme0n1p1[/codebuild/output] xfs    rw,noatime,attr2,inode64,noquota",
+        "devices": [
+          {
+            "name": "nvme1n1",
+            "size": "32G",
+            "type": "disk",
+            "rota": false,
+            "model": "Amazon Elastic Block Store              "
+          },
+          {
+            "name": "nvme0n1",
+            "size": "317G",
+            "type": "disk",
+            "rota": false,
+            "model": "Amazon Elastic Block Store              "
+          }
+        ]
+      },
+      "os": {
+        "pretty_name": "Ubuntu 24.04.5 LTS",
+        "kernel": "4.14.355-287.769.amzn2.x86_64",
+        "image_os": null,
+        "image_version": null
+      },
+      "virtualization": "docker",
+      "virtualization_layers": {
+        "vm": "amazon",
+        "container": "docker"
+      },
+      "dmi": {
+        "sys_vendor": "Amazon EC2",
+        "product_name": "c7i.xlarge",
+        "product_version": null,
+        "board_vendor": "Amazon EC2",
+        "bios_vendor": "Amazon EC2",
+        "chassis_vendor": "Amazon EC2"
+      },
+      "network": {
+        "ip": "34.228.4.221",
+        "city": "Ashburn",
+        "region": "Virginia",
+        "country": "US",
+        "loc": "39.0437,-77.4875",
+        "org": "AS14618 Amazon.com, Inc."
+      },
+      "runner": {
+        "name": "7cd86b66-9aef-4dd2-9a1e-864fca4298fd",
+        "environment": "self-hosted"
+      },
+      "tools": {
+        "docker": "Docker version 29.9.2, build a82e528",
+        "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "python": "3.12.16"
+      },
+      "wall_seconds": 3.6019913979999956
+    },
+    "benchmarks": {
+      "apt_install": {
+        "manager": "apt",
+        "update_seconds": 17.38353190800001,
+        "seconds": 58.17052694900002,
+        "wall_seconds": 58.170530531
+      },
+      "cpu_single": {
+        "threads": 1,
+        "events_per_second": 3295.87,
+        "wall_seconds": 15.005160664000016
+      },
+      "cpu_multi": {
+        "threads": 4,
+        "events_per_second": 6801.17,
+        "wall_seconds": 15.005373237999947,
+        "cpu_accounting": {
+          "wall_seconds": 15.005595550999999,
+          "steal_pct": 0.0,
+          "nr_throttled": 0,
+          "throttled_ms": 0.0
+        }
+      },
+      "memory": {
+        "mib_per_second": 33393.93,
+        "wall_seconds": 15.005542791999972
+      },
+      "disk": {
+        "seq_write": {
+          "mb_per_second": 262.439853,
+          "iops": 249.219943,
+          "p99_latency_us": 77070.336,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 143.7693,
+          "iops": 136.046743,
+          "p99_latency_us": 400556.032,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 12.280632,
+          "iops": 2996.136167,
+          "p99_latency_us": 15269.888,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 12.277358,
+          "iops": 2995.336753,
+          "p99_latency_us": 11075.584,
+          "direct": true
+        },
+        "wall_seconds": 69.40063324200003
+      },
+      "fsync": {
+        "writes_per_second": 569.086183,
+        "sync_mean_us": 1753.9238013,
+        "sync_p99_us": 1859.584,
+        "wall_seconds": 10.266690754000024
+      },
+      "download": {
+        "mb_per_second": 746.0236775724723,
+        "bytes": 1000000000,
+        "seconds": 1.3404400290000922,
+        "streams": 4,
+        "requests": 20,
+        "errors": [],
+        "wall_seconds": 1.3405378350000774
+      },
+      "compile_redis": {
+        "version": "8.10.3",
+        "jobs": 4,
+        "seconds": 65.46991761499999,
+        "github_download": {
+          "mb_per_second": 5.798028,
+          "bytes": 4780701,
+          "seconds": 0.824539,
+          "connect_seconds": 0.00547,
+          "ttfb_seconds": 0.235833
+        },
+        "cpu_accounting": {
+          "wall_seconds": 65.46991861000004,
+          "steal_pct": 0.0,
+          "nr_throttled": 0,
+          "throttled_ms": 0.0
+        },
+        "wall_seconds": 66.44417173499994
+      },
+      "cache": {
+        "size_mb": 1024,
+        "save_seconds": 28.33235216140747,
+        "restore_seconds": 7.758389472961426
+      }
+    },
+    "cpu_accounting": {
+      "wall_seconds": 259.645625912,
+      "steal_pct": 0.0,
+      "nr_throttled": 0,
+      "throttled_ms": 0.0
+    },
+    "timing": {
+      "queue_seconds": 23,
+      "job_seconds": 322
+    }
+  },
+  {
+    "schema_version": 1,
+    "benchmark_version": 4,
+    "spec": {
+      "arch": "x64",
+      "rep": 2,
+      "provider": "aws",
+      "name": "AWS CodeBuild",
+      "label": "aws-codebuild-general1-medium",
+      "price_per_minute": 0.01,
+      "billing": {
+        "increment_seconds": 60
+      },
+      "enabled": true,
+      "pricing_source": "https://aws.amazon.com/codebuild/pricing/"
+    },
+    "github": {
+      "repository": "runnersbench-controller/runnersbench-aws",
+      "run_id": "47771231994",
+      "run_attempt": "1",
+      "sha": "b0e51f852741eba13fa85dc463b110834fe00ea7"
+    },
+    "started_at": "2026-12-07T07:29:03.338798+00:00",
+    "finished_at": "2026-12-07T07:32:45.068096+00:00",
+    "system": {
+      "cpu": {
+        "model": "Intel(R) Xeon(R) Platinum 8488C",
+        "vendor": "GenuineIntel",
+        "arch": "x86_64",
+        "logical_cpus": 4,
+        "available_cpus": 4,
+        "threads_per_core": "2",
+        "sockets": "1",
+        "max_mhz": null,
+        "l3_cache": "105 MiB (1 instance)",
+        "hypervisor": "KVM",
+        "flags": {
+          "avx2": true,
+          "avx512f": true,
+          "sha_ni": true,
+          "aes": true,
+          "vaes": true,
+          "asimd": false,
+          "sve": false,
+          "sve2": false,
+          "sha2": false
+        },
+        "cgroup_cpu_max": null,
+        "lscpu": {
+          "Architecture": "x86_64",
+          "CPU op-mode(s)": "32-bit, 64-bit",
+          "Address sizes": "46 bits physical, 48 bits virtual",
+          "Byte Order": "Little Endian",
+          "CPU(s)": "4",
+          "On-line CPU(s) list": "0-3",
+          "Vendor ID": "GenuineIntel",
+          "Model name": "Intel(R) Xeon(R) Platinum 8488C",
+          "CPU family": "6",
+          "Model": "143",
+          "Thread(s) per core": "2",
+          "Core(s) per socket": "2",
+          "Socket(s)": "1",
+          "Stepping": "8",
+          "BogoMIPS": "4800.00",
+          "Flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves ida arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid md_clear flush_l1d arch_capabilities",
+          "Hypervisor vendor": "KVM",
+          "Virtualization type": "full",
+          "L1d cache": "96 KiB (2 instances)",
+          "L1i cache": "64 KiB (2 instances)",
+          "L2 cache": "4 MiB (2 instances)",
+          "L3 cache": "105 MiB (1 instance)",
+          "NUMA node(s)": "1",
+          "NUMA node0 CPU(s)": "0-3",
+          "Vulnerability Gather data sampling": "Not affected",
+          "Vulnerability Itlb multihit": "Not affected",
+          "Vulnerability L1tf": "Not affected",
+          "Vulnerability Mds": "Not affected",
+          "Vulnerability Meltdown": "Not affected",
+          "Vulnerability Mmio stale data": "Not affected",
+          "Vulnerability Retbleed": "Not affected",
+          "Vulnerability Spec store bypass": "Mitigation; Speculative Store Bypass disabled via prctl and seccomp",
+          "Vulnerability Spectre v1": "Mitigation; usercopy/swapgs barriers and __user pointer sanitization",
+          "Vulnerability Spectre v2": "Mitigation; Enhanced / Automatic IBRS, IBPB conditional, RSB filling, PBRSB-eIBRS SW sequence",
+          "Vulnerability Srbds": "Not affected",
+          "Vulnerability Tsx async abort": "Not affected"
+        }
+      },
+      "memory": {
+        "total_bytes": 8180301824,
+        "cgroup_max": null
+      },
+      "disk": {
+        "workdir": "/codebuild/output/src1943873417/src/actions-runner/_work/_temp",
+        "total_bytes": 340363554816,
+        "free_bytes": 171097305088,
+        "mount": "/dev/nvme0n1p1[/codebuild/output] xfs    rw,noatime,attr2,inode64,noquota",
+        "devices": [
+          {
+            "name": "nvme1n1",
+            "size": "32G",
+            "type": "disk",
+            "rota": false,
+            "model": "Amazon Elastic Block Store              "
+          },
+          {
+            "name": "nvme0n1",
+            "size": "317G",
+            "type": "disk",
+            "rota": false,
+            "model": "Amazon Elastic Block Store              "
+          }
+        ]
+      },
+      "os": {
+        "pretty_name": "Ubuntu 24.04.5 LTS",
+        "kernel": "4.14.355-287.769.amzn2.x86_64",
+        "image_os": null,
+        "image_version": null
+      },
+      "virtualization": "docker",
+      "virtualization_layers": {
+        "vm": "amazon",
+        "container": "docker"
+      },
+      "dmi": {
+        "sys_vendor": "Amazon EC2",
+        "product_name": "c7i.xlarge",
+        "product_version": null,
+        "board_vendor": "Amazon EC2",
+        "bios_vendor": "Amazon EC2",
+        "chassis_vendor": "Amazon EC2"
+      },
+      "network": {
+        "ip": "34.228.4.211",
+        "city": "Ashburn",
+        "region": "Virginia",
+        "country": "US",
+        "loc": "39.0437,-77.4875",
+        "org": "AS14618 Amazon.com, Inc."
+      },
+      "runner": {
+        "name": "5cc1990d-f486-4fd2-87e5-9acf80f50410",
+        "environment": "self-hosted"
+      },
+      "tools": {
+        "docker": "Docker version 29.9.2, build a82e528",
+        "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "python": "3.12.16"
+      },
+      "wall_seconds": 1.5951513859999977
+    },
+    "benchmarks": {
+      "apt_install": {
+        "manager": "apt",
+        "update_seconds": 10.218590465999995,
+        "seconds": 31.54525382999998,
+        "wall_seconds": 31.545258793000016
+      },
+      "cpu_single": {
+        "threads": 1,
+        "events_per_second": 3294.96,
+        "wall_seconds": 15.005526626000005
+      },
+      "cpu_multi": {
+        "threads": 4,
+        "events_per_second": 6804.37,
+        "wall_seconds": 15.005903541999999,
+        "cpu_accounting": {
+          "wall_seconds": 15.006132680999997,
+          "steal_pct": 0.0,
+          "nr_throttled": 0,
+          "throttled_ms": 0.0
+        }
+      },
+      "memory": {
+        "mib_per_second": 33382.71,
+        "wall_seconds": 15.005765281000038
+      },
+      "disk": {
+        "seq_write": {
+          "mb_per_second": 262.283253,
+          "iops": 249.136786,
+          "p99_latency_us": 79167.488,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 249.906319,
+          "iops": 237.333156,
+          "p99_latency_us": 145752.064,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 12.281451,
+          "iops": 2996.33602,
+          "p99_latency_us": 11075.584,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 12.271355,
+          "iops": 2993.871161,
+          "p99_latency_us": 11337.728,
+          "direct": true
+        },
+        "wall_seconds": 69.38812583400005
+      },
+      "fsync": {
+        "writes_per_second": 625.037496,
+        "sync_mean_us": 1596.4504405700002,
+        "sync_p99_us": 1957.888,
+        "wall_seconds": 10.267537821000019
+      },
+      "download": {
+        "mb_per_second": 689.0917268210234,
+        "bytes": 1000000000,
+        "seconds": 1.451185613000007,
+        "streams": 4,
+        "requests": 20,
+        "errors": [],
+        "wall_seconds": 1.4512911779999627
+      },
+      "compile_redis": {
+        "version": "8.10.3",
+        "jobs": 4,
+        "seconds": 56.29144029599996,
+        "github_download": {
+          "mb_per_second": 5.636435,
+          "bytes": 4780701,
+          "seconds": 0.848178,
+          "connect_seconds": 0.00701,
+          "ttfb_seconds": 0.23272
+        },
+        "cpu_accounting": {
+          "wall_seconds": 56.29144139199997,
+          "steal_pct": 0.0,
+          "nr_throttled": 0,
+          "throttled_ms": 0.0
+        },
+        "wall_seconds": 57.28810875199997
+      },
+      "cache": {
+        "size_mb": 1024,
+        "save_seconds": 28.899306774139404,
+        "restore_seconds": 8.560821533203125
+      }
+    },
+    "cpu_accounting": {
+      "wall_seconds": 221.72930403100003,
+      "steal_pct": 0.0,
+      "nr_throttled": 0,
+      "throttled_ms": 0.0
+    },
+    "timing": {
+      "queue_seconds": 19,
+      "job_seconds": 270
+    }
+  },
+  {
+    "schema_version": 1,
+    "benchmark_version": 4,
+    "spec": {
+      "arch": "x64",
+      "rep": 3,
+      "provider": "aws",
+      "name": "AWS CodeBuild",
+      "label": "aws-codebuild-general1-medium",
+      "price_per_minute": 0.01,
+      "billing": {
+        "increment_seconds": 60
+      },
+      "enabled": true,
+      "pricing_source": "https://aws.amazon.com/codebuild/pricing/"
+    },
+    "github": {
+      "repository": "runnersbench-controller/runnersbench-aws",
+      "run_id": "47771231994",
+      "run_attempt": "1",
+      "sha": "b0e51f852741eba13fa85dc463b110834fe00ea7"
+    },
+    "started_at": "2026-12-07T07:33:53.277452+00:00",
+    "finished_at": "2026-12-07T07:37:03.284973+00:00",
+    "system": {
+      "cpu": {
+        "model": "Intel(R) Xeon(R) Platinum 8488C",
+        "vendor": "GenuineIntel",
+        "arch": "x86_64",
+        "logical_cpus": 4,
+        "available_cpus": 4,
+        "threads_per_core": "2",
+        "sockets": "1",
+        "max_mhz": null,
+        "l3_cache": "105 MiB (1 instance)",
+        "hypervisor": "KVM",
+        "flags": {
+          "avx2": true,
+          "avx512f": true,
+          "sha_ni": true,
+          "aes": true,
+          "vaes": true,
+          "asimd": false,
+          "sve": false,
+          "sve2": false,
+          "sha2": false
+        },
+        "cgroup_cpu_max": null,
+        "lscpu": {
+          "Architecture": "x86_64",
+          "CPU op-mode(s)": "32-bit, 64-bit",
+          "Address sizes": "46 bits physical, 48 bits virtual",
+          "Byte Order": "Little Endian",
+          "CPU(s)": "4",
+          "On-line CPU(s) list": "0-3",
+          "Vendor ID": "GenuineIntel",
+          "Model name": "Intel(R) Xeon(R) Platinum 8488C",
+          "CPU family": "6",
+          "Model": "143",
+          "Thread(s) per core": "2",
+          "Core(s) per socket": "2",
+          "Socket(s)": "1",
+          "Stepping": "8",
+          "BogoMIPS": "4800.00",
+          "Flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves ida arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid md_clear flush_l1d arch_capabilities",
+          "Hypervisor vendor": "KVM",
+          "Virtualization type": "full",
+          "L1d cache": "96 KiB (2 instances)",
+          "L1i cache": "64 KiB (2 instances)",
+          "L2 cache": "4 MiB (2 instances)",
+          "L3 cache": "105 MiB (1 instance)",
+          "NUMA node(s)": "1",
+          "NUMA node0 CPU(s)": "0-3",
+          "Vulnerability Gather data sampling": "Not affected",
+          "Vulnerability Itlb multihit": "Not affected",
+          "Vulnerability L1tf": "Not affected",
+          "Vulnerability Mds": "Not affected",
+          "Vulnerability Meltdown": "Not affected",
+          "Vulnerability Mmio stale data": "Not affected",
+          "Vulnerability Retbleed": "Not affected",
+          "Vulnerability Spec store bypass": "Mitigation; Speculative Store Bypass disabled via prctl and seccomp",
+          "Vulnerability Spectre v1": "Mitigation; usercopy/swapgs barriers and __user pointer sanitization",
+          "Vulnerability Spectre v2": "Mitigation; Enhanced / Automatic IBRS, IBPB conditional, RSB filling, PBRSB-eIBRS SW sequence",
+          "Vulnerability Srbds": "Not affected",
+          "Vulnerability Tsx async abort": "Not affected"
+        }
+      },
+      "memory": {
+        "total_bytes": 8180301824,
+        "cgroup_max": null
+      },
+      "disk": {
+        "workdir": "/codebuild/output/src2160585543/src/actions-runner/_work/_temp",
+        "total_bytes": 340363554816,
+        "free_bytes": 171096272896,
+        "mount": "/dev/nvme0n1p1[/codebuild/output] xfs    rw,noatime,attr2,inode64,noquota",
+        "devices": [
+          {
+            "name": "nvme1n1",
+            "size": "32G",
+            "type": "disk",
+            "rota": false,
+            "model": "Amazon Elastic Block Store              "
+          },
+          {
+            "name": "nvme0n1",
+            "size": "317G",
+            "type": "disk",
+            "rota": false,
+            "model": "Amazon Elastic Block Store              "
+          }
+        ]
+      },
+      "os": {
+        "pretty_name": "Ubuntu 24.04.5 LTS",
+        "kernel": "4.14.355-287.769.amzn2.x86_64",
+        "image_os": null,
+        "image_version": null
+      },
+      "virtualization": "docker",
+      "virtualization_layers": {
+        "vm": "amazon",
+        "container": "docker"
+      },
+      "dmi": {
+        "sys_vendor": "Amazon EC2",
+        "product_name": "c7i.xlarge",
+        "product_version": null,
+        "board_vendor": "Amazon EC2",
+        "bios_vendor": "Amazon EC2",
+        "chassis_vendor": "Amazon EC2"
+      },
+      "network": {
+        "ip": "34.228.4.221",
+        "city": "Ashburn",
+        "region": "Virginia",
+        "country": "US",
+        "loc": "39.0437,-77.4875",
+        "org": "AS14618 Amazon.com, Inc."
+      },
+      "runner": {
+        "name": "11836a70-cfdf-4e84-9780-eaf7685fe3c9",
+        "environment": "self-hosted"
+      },
+      "tools": {
+        "docker": "Docker version 29.9.2, build a82e528",
+        "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "python": "3.12.16"
+      },
+      "wall_seconds": 0.09348253199993906
+    },
+    "benchmarks": {
+      "apt_install": {
+        "manager": "apt",
+        "update_seconds": 2.588501363999967,
+        "seconds": 7.778649877000021,
+        "wall_seconds": 7.778653704000021
+      },
+      "cpu_single": {
+        "threads": 1,
+        "events_per_second": 3294.32,
+        "wall_seconds": 15.00523474900001
+      },
+      "cpu_multi": {
+        "threads": 4,
+        "events_per_second": 6802.51,
+        "wall_seconds": 15.00563066899997,
+        "cpu_accounting": {
+          "wall_seconds": 15.005856083999902,
+          "steal_pct": 0.0,
+          "nr_throttled": 0,
+          "throttled_ms": 0.0
+        }
+      },
+      "memory": {
+        "mib_per_second": 33387.17,
+        "wall_seconds": 15.005586160000007
+      },
+      "disk": {
+        "seq_write": {
+          "mb_per_second": 262.248453,
+          "iops": 249.037057,
+          "p99_latency_us": 76021.76,
+          "direct": true
+        },
+        "seq_read": {
+          "mb_per_second": 183.359834,
+          "iops": 173.803359,
+          "p99_latency_us": 404750.336,
+          "direct": true
+        },
+        "rand_read": {
+          "mb_per_second": 12.282269,
+          "iops": 2996.535874,
+          "p99_latency_us": 15663.104,
+          "direct": true
+        },
+        "rand_write": {
+          "mb_per_second": 12.284725,
+          "iops": 2997.135434,
+          "p99_latency_us": 10944.512,
+          "direct": true
+        },
+        "wall_seconds": 69.341934261
+      },
+      "fsync": {
+        "writes_per_second": 567.143286,
+        "sync_mean_us": 1759.5459090269999,
+        "sync_p99_us": 1941.504,
+        "wall_seconds": 10.26733398400006
+      },
+      "download": {
+        "mb_per_second": 559.6957876082848,
+        "bytes": 1000000000,
+        "seconds": 1.78668487799996,
+        "streams": 4,
+        "requests": 20,
+        "errors": [],
+        "wall_seconds": 1.7867944329998409
+      },
+      "compile_redis": {
+        "version": "8.10.3",
+        "jobs": 4,
+        "seconds": 50.35495097900002,
+        "github_download": {
+          "mb_per_second": 22.575287,
+          "bytes": 4780701,
+          "seconds": 0.211767,
+          "connect_seconds": 0.006047,
+          "ttfb_seconds": 0.185716
+        },
+        "cpu_accounting": {
+          "wall_seconds": 50.35495203400001,
+          "steal_pct": 0.0,
+          "nr_throttled": 0,
+          "throttled_ms": 0.0
+        },
+        "wall_seconds": 50.71558575699987
+      },
+      "cache": {
+        "size_mb": 1024,
+        "save_seconds": 34.966859102249146,
+        "restore_seconds": 9.94087266921997
+      }
+    },
+    "cpu_accounting": {
+      "wall_seconds": 190.00752528300006,
+      "steal_pct": 0.0,
+      "nr_throttled": 0,
+      "throttled_ms": 0.0
+    },
+    "timing": {
+      "queue_seconds": 14,
+      "job_seconds": 245
+    }
+  }
+]
