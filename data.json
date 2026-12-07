@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-07T09:20:44.564189+00:00",
- "sample_count": 135,
+ "generated_at": "2026-12-07T17:52:52.019499+00:00",
+ "sample_count": 141,
  "benchmark_versions": [
   6
  ],
@@ -328,6 +328,131 @@
    "sample_count": 3,
    "measured_at": "2026-11-30T23:20:26.296685+00:00",
    "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46535601969"
+  },
+  {
+   "provider": "aws",
+   "provider_name": "AWS CodeBuild",
+   "label": "aws-codebuild-arm1-medium",
+   "arch": "arm64",
+   "platform": "arm64",
+   "price_per_minute": 0.007,
+   "billing": "per minute, rounded up",
+   "pricing_caveat": null,
+   "cpu_models": [
+    "Neoverse-V1"
+   ],
+   "vcpus": 4,
+   "memory_gib": 7.7,
+   "disk_gb": 221,
+   "virtualization": null,
+   "location": "Ashburn, US",
+   "coordinates": [
+    39.0437,
+    -77.4875
+   ],
+   "network": "AS14618 Amazon.com, Inc.",
+   "medians": {
+    "ci_job": 163.59764704000042,
+    "ci_cost": 0.021,
+    "zod_test": 64.20156340900007,
+    "posthog_typecheck": 39.13412732200004,
+    "posthog_lint": 10.375540290999993,
+    "redis_build": 49.39559206399997,
+    "compile_single": 26.150688174000038,
+    "docker_cold": null,
+    "docker_cached": null,
+    "queue": null,
+    "cache_restore": null,
+    "cache_save": null,
+    "download": 533.7054484273239,
+    "apt_install": 7.2992182460000095,
+    "cpu_single": 3022.0,
+    "cpu_multi": 12031.72,
+    "memory": 81515.11,
+    "seq_read": 421.13166,
+    "seq_write": 421.13166,
+    "rand_read": 3995.469083,
+    "rand_write": 3997.001599,
+    "fsync": 570.085983
+   },
+   "ranges": {
+    "ci_job": [
+     159.75892991,
+     165.912885819
+    ],
+    "ci_cost": [
+     0.021,
+     0.021
+    ],
+    "zod_test": [
+     63.78493260600021,
+     66.65359612099996
+    ],
+    "posthog_typecheck": [
+     36.893149417999894,
+     40.017417564000084
+    ],
+    "posthog_lint": [
+     10.301141148000056,
+     10.399704806000159
+    ],
+    "redis_build": [
+     48.36307593499998,
+     49.749622085
+    ],
+    "compile_single": [
+     25.428698802999975,
+     26.590242423999996
+    ],
+    "docker_cold": null,
+    "docker_cached": null,
+    "queue": null,
+    "cache_restore": null,
+    "cache_save": null,
+    "download": [
+     520.0977588021802,
+     538.2941250963319
+    ],
+    "apt_install": [
+     6.148121462000006,
+     7.633589949999987
+    ],
+    "cpu_single": [
+     3021.8,
+     3023.48
+    ],
+    "cpu_multi": [
+     12031.07,
+     12044.88
+    ],
+    "memory": [
+     81225.55,
+     81756.94
+    ],
+    "seq_read": [
+     421.13166,
+     421.145947
+    ],
+    "seq_write": [
+     420.950479,
+     421.145947
+    ],
+    "rand_read": [
+     3994.736141,
+     3996.801706
+    ],
+    "rand_write": [
+     3996.46855,
+     3997.201679
+    ],
+    "fsync": [
+     568.886223,
+     627.274545
+    ]
+   },
+   "sample_count": 3,
+   "measured_at": "2026-12-07T17:41:29.610154+00:00",
+   "run_url": null
   },
   {
    "provider": "blacksmith",
@@ -2681,6 +2806,131 @@
    "sample_count": 3,
    "measured_at": "2026-11-30T23:20:18.463918+00:00",
    "run_url": "https://github.com/lockyer-labs/runnersbench/actions/runs/46535601969"
+  },
+  {
+   "provider": "aws",
+   "provider_name": "AWS CodeBuild",
+   "label": "aws-codebuild-general1-medium",
+   "arch": "x64",
+   "platform": "x64",
+   "price_per_minute": 0.01,
+   "billing": "per minute, rounded up",
+   "pricing_caveat": null,
+   "cpu_models": [
+    "Intel(R) Xeon(R) Platinum 8488C"
+   ],
+   "vcpus": 4,
+   "memory_gib": 7.6,
+   "disk_gb": 340,
+   "virtualization": "amazon",
+   "location": "Ashburn, US",
+   "coordinates": [
+    39.0437,
+    -77.4875
+   ],
+   "network": "AS14618 Amazon.com, Inc.",
+   "medians": {
+    "ci_job": 161.655910663,
+    "ci_cost": 0.030000000000000002,
+    "zod_test": 59.32834440700003,
+    "posthog_typecheck": 38.414576377,
+    "posthog_lint": 12.71839947799998,
+    "redis_build": 51.55682617000002,
+    "compile_single": 20.546907113999964,
+    "docker_cold": null,
+    "docker_cached": null,
+    "queue": null,
+    "cache_restore": null,
+    "cache_save": null,
+    "download": 570.4152183627149,
+    "apt_install": 47.299034698000014,
+    "cpu_single": 3277.74,
+    "cpu_multi": 6792.62,
+    "memory": 27351.02,
+    "seq_read": 262.283216,
+    "seq_write": 262.33546,
+    "rand_read": 2995.869696,
+    "rand_write": 2994.670575,
+    "fsync": 601.679664
+   },
+   "ranges": {
+    "ci_job": [
+     160.62274085499996,
+     165.28702210199992
+    ],
+    "ci_cost": [
+     0.030000000000000002,
+     0.030000000000000002
+    ],
+    "zod_test": [
+     58.545882777999964,
+     59.86642357699998
+    ],
+    "posthog_typecheck": [
+     36.63701510300001,
+     41.732985602999975
+    ],
+    "posthog_lint": [
+     12.668865921999895,
+     12.82730359300001
+    ],
+    "redis_build": [
+     49.51443730799997,
+     53.75461330400003
+    ],
+    "compile_single": [
+     18.120967360999998,
+     20.717355570999985
+    ],
+    "docker_cold": null,
+    "docker_cached": null,
+    "queue": null,
+    "cache_restore": null,
+    "cache_save": null,
+    "download": [
+     504.59994597481534,
+     612.6391178535014
+    ],
+    "apt_install": [
+     37.08238247500003,
+     54.635722241999986
+    ],
+    "cpu_single": [
+     3275.87,
+     3293.74
+    ],
+    "cpu_multi": [
+     6765.18,
+     6800.49
+    ],
+    "memory": [
+     25185.55,
+     27752.99
+    ],
+    "seq_read": [
+     246.826156,
+     276.816823
+    ],
+    "seq_write": [
+     262.283253,
+     262.405082
+    ],
+    "rand_read": [
+     2995.203517,
+     2996.735727
+    ],
+    "rand_write": [
+     2993.404836,
+     2997.135434
+    ],
+    "fsync": [
+     569.043096,
+     625.337466
+    ]
+   },
+   "sample_count": 3,
+   "measured_at": "2026-12-07T17:41:22.587146+00:00",
+   "run_url": null
   },
   {
    "provider": "bitrise",
@@ -6298,6 +6548,7 @@
  "colors": {
   "archil": "#66a80f",
   "avrea": "#4269d0",
+  "aws": "#64748b",
   "bitrise": "#492f5c",
   "blacksmith": "#efb118",
   "boat": "#ff725c",

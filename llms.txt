@@ -1,6 +1,6 @@
 # runnersbench
 
-> Independent, open-source benchmarks of 29 GitHub Actions runner providers (Archil, Avrea, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, CircleCI, Depot, FlameWill, GitHub, Groundbox, Heaven, Homemade, Instabox, Jog, Jog Max, Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, StarSling, Tuist, Ubicloud, WarpBuild and boat), run side by side on 4 vCPU Linux x64 and arm64 runners and each provider's smallest Apple Silicon Mac. Results are refreshed weekly; these were updated on 7 December 2026.
+> Independent, open-source benchmarks of 30 GitHub Actions runner providers (AWS CodeBuild, Archil, Avrea, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, CircleCI, Depot, FlameWill, GitHub, Groundbox, Heaven, Homemade, Instabox, Jog, Jog Max, Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, StarSling, Tuist, Ubicloud, WarpBuild and boat), run side by side on 4 vCPU Linux x64 and arm64 runners and each provider's smallest Apple Silicon Mac. Results are refreshed weekly; these were updated on 7 December 2026.
 
 The headline workload is a CI job: a Redis build with make -j, PostHog's lint (ruff and oxlint) and type check (ty), and Zod's Vitest suite, run back to back. Macs skip the type check, which needs more memory than the smallest Macs have. Its cost uses each provider's list price and billing rounding. Synthetic sysbench and fio hardware tests are in the data but not used for rankings, because a machine can be tuned for them.
 
@@ -32,6 +32,7 @@ The headline workload is a CI job: a Redis build with make -j, PostHog's lint (r
 | Run Cloud | runcloud-standard-4 | $0.00138888 | per second | 152 | $0.0035 | 68.7 | 40.6 | 7.0 | 47.6 | 13.3 | 45.6 | 23.1 | 15.0 | 22.0 | 25.7 | 562 | 7.2 |
 | Groundbox | groundbox-4vcpu | $0.007 | per second | 157 | $0.0183 | 68.9 | 44.9 | 10.9 | 29.0 | 14.6 | 11.4 | – | 7.0 | 2.6 | 3.6 | 85.4 | 4.1 |
 | boat | boat | $0.0035 | per second | 159 | $0.0093* | 40.4 | 65.1 | 6.3 | 52.6 | 12.5 | 45.8 | – | 9.0 | 13.3 | 36.9 | 529 | 18.4 |
+| AWS CodeBuild | aws-codebuild-general1-medium | $0.01 | per minute, rounded up | 162 | $0.0300 | 59.3 | 38.4 | 12.7 | 51.6 | 20.5 | – | – | – | – | – | 570 | 47.3 |
 | GitHub | ubuntu-24.04 | $0.012 | per minute, rounded up | 172 | $0.0360* | 61.1 | 40.4 | 11.5 | 60.4 | 24.6 | 23.9 | 14.2 | 4.0 | 14.2 | 6.0 | 425 | 28.0 |
 | CircleCI | circleci-linux-x86-large | $0.012 | per second | 202 | $0.0404* | 75.0 | 47.9 | 14.6 | 63.4 | 22.9 | – | – | 4.3 | 3.3 | 3.7 | 685 | 15.6 |
 | Runloft | runloft-ubuntu-24.04-4cpu | $0.006 | per second | 218 | $0.0218 | 88.2 | 64.2 | 14.2 | 59.8 | 21.0 | – | – | 9.0 | 13.3 | 9.8 | 393 | 8.2 |
@@ -49,6 +50,7 @@ The headline workload is a CI job: a Redis build with make -j, PostHog's lint (r
 | WarpBuild | warp-ubuntu-2404-arm64-4x | $0.006 | per minute, rounded up | 134 | $0.0180 | 51.6 | 32.3 | 7.5 | 41.6 | 20.2 | 42.4 | 8.8 | 20.0 | 4.7 | 3.8 | 642 | 20.5 |
 | FlameWill | flamewill-4vcpu-16gb-ubuntu-2404 | $0.0022 | per minute, rounded up | 148 | $0.0066 | 56.1 | 33.5 | 7.8 | 40.3 | 20.0 | 8.7 | 6.2 | 38.0 | 4.1 | 6.1 | 621 | 14.3 |
 | GitHub | ubuntu-24.04-arm | $0.008 | per minute, rounded up | 156 | $0.0240* | 67.0 | 37.7 | 9.2 | 45.6 | 22.5 | 48.7 | 11.8 | 6.0 | 6.3 | 4.6 | 511 | 13.7 |
+| AWS CodeBuild | aws-codebuild-arm1-medium | $0.007 | per minute, rounded up | 164 | $0.0210 | 64.2 | 39.1 | 10.4 | 49.4 | 26.2 | – | – | – | – | – | 534 | 7.3 |
 | Blacksmith | blacksmith-4vcpu-ubuntu-2404-arm | $0.005 | per minute, rounded up | 234 | $0.0200 | 96.0 | 75.6 | 11.8 | 54.4 | 25.0 | 14.7 | 8.0 | 12.0 | 5.5 | 4.2 | 203 | 13.0 |
 | Ubicloud | ubicloud-standard-4-arm | $0.0025 | per minute, rounded up | 248 | $0.0125 | 106 | 58.5 | 14.9 | 74.9 | 33.9 | 34.4 | 16.3 | 21.0 | 12.3 | 11.5 | 146 | 22.2 |
 
@@ -82,7 +84,7 @@ On Linux x64, Heaven was the cheapest pay-as-you-go runner at $0.0028 per CI job
 
 ### Which runner providers are compared?
 
-Linux x64: Archil, Avrea, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, CircleCI, Depot, GitHub, Groundbox, Heaven, Homemade, Instabox, Jog, Jog Max, Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, StarSling, Tuist, Ubicloud, WarpBuild and boat. Linux arm64: Avrea, Blacksmith, Depot, FlameWill, GitHub, Groundbox, Ubicloud and WarpBuild. macOS: Avrea, Bitrise, Blacksmith, Depot, GitHub, Groundbox, Luxor, Tuist and WarpBuild. Linux runners are each provider's 4 vCPU size on Ubuntu 24.04; Macs are each provider's smallest Apple Silicon size on macOS 26.
+Linux x64: AWS CodeBuild, Archil, Avrea, Bitrise, Blacksmith, Buildkite, Celesto, Checklane, CircleCI, Depot, GitHub, Groundbox, Heaven, Homemade, Instabox, Jog, Jog Max, Latchkey, Luxor, Monk CI, Namespace, Run Cloud, RunJob, Runloft, StarSling, Tuist, Ubicloud, WarpBuild and boat. Linux arm64: AWS CodeBuild, Avrea, Blacksmith, Depot, FlameWill, GitHub, Groundbox, Ubicloud and WarpBuild. macOS: Avrea, Bitrise, Blacksmith, Depot, GitHub, Groundbox, Luxor, Tuist and WarpBuild. Linux runners are each provider's 4 vCPU size on Ubuntu 24.04; Macs are each provider's smallest Apple Silicon size on macOS 26.
 
 ### How are the runners benchmarked?
 
@@ -90,11 +92,11 @@ Every runner runs the same script at the same moment, three times: sysbench CPU 
 
 ### Why do some runners cost more for short jobs?
 
-Archil, Bitrise, Blacksmith, FlameWill, GitHub, Latchkey, Monk CI, Namespace, Ubicloud and WarpBuild bill by the minute, rounding every job up, so a 25-second job is charged as a full minute. Per-second providers charge only for the time used, which makes a large difference for short jobs.
+AWS CodeBuild, Archil, Bitrise, Blacksmith, FlameWill, GitHub, Latchkey, Monk CI, Namespace, Ubicloud and WarpBuild bill by the minute, rounding every job up, so a 25-second job is charged as a full minute. Per-second providers charge only for the time used, which makes a large difference for short jobs.
 
 ### Which runners are faster than GitHub's own runners?
 
-On Linux x64, GitHub's ubuntu-24.04 took 172 s. Faster: Avrea 2.3×, Checklane 2.2×, Buildkite 2.1×, Tuist 2.1×, Jog Max 2.1×, Luxor 2.1×, Namespace 2.0×, StarSling 2.0×, Archil 1.8×, Depot 1.8×, Jog 1.6×, RunJob 1.6×, Blacksmith 1.5×, Instabox 1.4×, Heaven 1.4×, Monk CI 1.4×, Ubicloud 1.3×, WarpBuild 1.3×, Celesto 1.3×, Homemade 1.3×, Bitrise 1.2×, Run Cloud 1.1×, Groundbox 1.1× and boat 1.1×. Slower: CircleCI, Runloft and Latchkey. On Linux arm64, GitHub's ubuntu-24.04-arm took 156 s. Faster: Avrea 2.6×, Depot 1.3×, Groundbox 1.2×, WarpBuild 1.2× and FlameWill 1.1×. Slower: Blacksmith and Ubicloud. On macOS, GitHub's macos-26 took 180 s. Faster: Groundbox 6.3×, Tuist 5.7×, Avrea 5.6×, Bitrise 4.9×, Blacksmith 4.6×, WarpBuild 4.6×, Depot 4.5× and Luxor 3.3×. Each figure is how many times faster the runner ran the CI job than GitHub's runner on the same platform.
+On Linux x64, GitHub's ubuntu-24.04 took 172 s. Faster: Avrea 2.3×, Checklane 2.2×, Buildkite 2.1×, Tuist 2.1×, Jog Max 2.1×, Luxor 2.1×, Namespace 2.0×, StarSling 2.0×, Archil 1.8×, Depot 1.8×, Jog 1.6×, RunJob 1.6×, Blacksmith 1.5×, Instabox 1.4×, Heaven 1.4×, Monk CI 1.4×, Ubicloud 1.3×, WarpBuild 1.3×, Celesto 1.3×, Homemade 1.3×, Bitrise 1.2×, Run Cloud 1.1×, Groundbox 1.1×, boat 1.1× and AWS CodeBuild 1.1×. Slower: CircleCI, Runloft and Latchkey. On Linux arm64, GitHub's ubuntu-24.04-arm took 156 s. Faster: Avrea 2.6×, Depot 1.3×, Groundbox 1.2×, WarpBuild 1.2× and FlameWill 1.1×. About the same: AWS CodeBuild. Slower: Blacksmith and Ubicloud. On macOS, GitHub's macos-26 took 180 s. Faster: Groundbox 6.3×, Tuist 5.7×, Avrea 5.6×, Bitrise 4.9×, Blacksmith 4.6×, WarpBuild 4.6×, Depot 4.5× and Luxor 3.3×. Each figure is how many times faster the runner ran the CI job than GitHub's runner on the same platform.
 
 ### Is GitHub's arm64 runner faster than its x64 runner?
 
@@ -114,7 +116,7 @@ On Linux x64, Heaven (2 s), Depot (3 s) and GitHub (4 s) started jobs soonest. O
 
 ### How often are the results updated?
 
-The benchmark runs weekly on GitHub Actions and the code is open source. These results were updated on 7 December 2026, covering 29 providers.
+The benchmark runs weekly on GitHub Actions and the code is open source. These results were updated on 7 December 2026, covering 30 providers.
 
 ## Links
 
